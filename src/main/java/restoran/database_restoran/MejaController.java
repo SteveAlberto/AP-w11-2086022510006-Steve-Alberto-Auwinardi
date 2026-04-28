@@ -14,7 +14,6 @@ public class MejaController {
     @Autowired
     private MejaRepository mejaRepository;
 
-    // CREATE (Dinamis)
     @GetMapping(path="/add")
     public @ResponseBody String addMeja (
             @RequestParam Integer nomor, 
@@ -31,28 +30,30 @@ public class MejaController {
         return "Meja nomor " + nomor + " (Kapasitas: " + kapasitas + " orang) berhasil ditambahkan dengan status: " + status;
     }
 
-    // READ
     @GetMapping(path="/all")
     public @ResponseBody Iterable<Meja> getAllMeja() {
         return mejaRepository.findAll();
     }
 
-    // UPDATE STATUS
-    @GetMapping(path="/update-status")
+    @GetMapping(path="/update")
     public @ResponseBody String updateStatusMeja (
             @RequestParam Integer id, 
-            @RequestParam String statusBaru) {
+            @RequestParam String statusBaru, 
+            @RequestParam Integer kapasitasBaru,
+            @RequestParam Integer nomorBaru
+        ) {
             
         Meja m = mejaRepository.findById(id).orElse(null);
         if (m != null) {
             m.setStatus(statusBaru);
+            m.setKapasitas(kapasitasBaru);
+            m.setNomorMeja(nomorBaru);
             mejaRepository.save(m);
-            return "Status meja berhasil diubah menjadi: " + statusBaru;
+            return "Status meja berhasil diubah menjadi: " + statusBaru + " dan kapasitas menjadi: " + kapasitasBaru + " dan nomor meja menjadi: " + nomorBaru;
         }
         return "Meja tidak ditemukan!";
     }
 
-    // DELETE
     @GetMapping(path="/delete")
     public @ResponseBody String deleteMeja (@RequestParam Integer id) {
         mejaRepository.deleteById(id);

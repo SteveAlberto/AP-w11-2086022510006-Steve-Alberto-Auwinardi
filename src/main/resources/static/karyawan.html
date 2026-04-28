@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Pelanggan</title>
+</head>
+<body>
+
+    <h2>Tambah Karyawan</h2>
+    <form action="/karyawan/add" method="GET">
+        Nama: <input type="text" name="nama" required><br><br>
+        Posisi: <input type="text" name="posisi" required><br><br>
+        <button type="submit">Tambah Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Hapus Karyawan</h2>
+    <form action="/karyawan/delete" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        <button type="submit">Hapus Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Update Karyawan</h2>
+    <form action="/karyawan/update" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        Nama: <input type="text" name="namaBaru" required><br><br>
+        Posisi: <input type="text" name="posisiBaru" required><br><br>
+        <button type="submit">Update Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Lihat Semua Data</h2>
+    <a href="/karyawan/all">Klik di sini untuk melihat /karyawan/all</a>
+
+</body>
+</html>

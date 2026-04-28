@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Pelanggan</title>
+</head>
+<body>
+
+    <h2>Tambah Menu</h2>
+    <form action="/menu/add" method="GET">
+        Nama: <input type="text" name="namaMenu" required><br><br>
+        Harga: <input type="number" name="harga" required><br><br>
+        <button type="submit">Tambah Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Hapus Menu</h2>
+    <form action="/menu/delete" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        <button type="submit">Hapus Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Update Menu</h2>
+    <form action="/menu/update" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        Nama: <input type="text" name="namaMenuBaru" required><br><br>
+        Harga: <input type="number" name="hargaBaru" required><br><br>
+        <button type="submit">Update Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Lihat Semua Data</h2>
+    <a href="/menu/all">Klik di sini untuk melihat /menu/all</a>
+
+</body>
+</html>

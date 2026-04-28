@@ -34,12 +34,13 @@ public class MenuController {
     }
 
     @GetMapping(path="/update")
-    public @ResponseBody String updateMenu (@RequestParam Integer id, @RequestParam String namaMenuBaru) {
+    public @ResponseBody String updateMenu (@RequestParam Integer id, @RequestParam String namaMenuBaru, @RequestParam Integer hargaBaru) {
         Menu m = menuRepository.findById(id).orElse(null); 
         if(m != null){
             m.setNamaMenu(namaMenuBaru);
+            m.setHarga(hargaBaru);
             menuRepository.save(m);
-            return "Berhasil update nama menu menjadi: " + namaMenuBaru;
+            return "Berhasil update menu menjadi: " + namaMenuBaru + " dengan harga Rp" + hargaBaru;
         }
         return "Menu tidak ditemukan!";
     }

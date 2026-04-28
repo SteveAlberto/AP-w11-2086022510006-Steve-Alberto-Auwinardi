@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Pelanggan</title>
+</head>
+<body>
+
+    <h2>Tambah Meja</h2>
+    <form action="/meja/add" method="GET">
+        Nomor: <input type="number" name="nomor" required><br><br>
+        Kapasitas: <input type="number" name="kapasitas" required><br><br>
+        Status: <input type="text" name="status" required><br><br>
+        <button type="submit">Tambah Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Hapus Meja</h2>
+    <form action="/meja/delete" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        <button type="submit">Hapus Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Update Meja</h2>
+    <form action="/meja/update" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        Nomor: <input type="number" name="nomorBaru" required><br><br>
+        Kapasitas: <input type="number" name="kapasitasBaru" required><br><br>
+        Status: <input type="text" name="statusBaru" required><br><br>
+        <button type="submit">Update Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Lihat Semua Data</h2>
+    <a href="/meja/all">Klik di sini untuk melihat /meja/all</a>
+
+</body>
+</html>

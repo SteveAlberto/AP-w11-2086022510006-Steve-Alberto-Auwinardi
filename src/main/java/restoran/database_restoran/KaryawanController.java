@@ -36,13 +36,15 @@ public class KaryawanController {
     @GetMapping(path="/update")
     public @ResponseBody String updatePosisiKaryawan (
             @RequestParam Integer id, 
-            @RequestParam String posisiBaru) {
+            @RequestParam String posisiBaru,
+            @RequestParam String namaBaru) {
             
         Karyawan k = karyawanRepository.findById(id).orElse(null);
         if (k != null) {
             k.setPosisi(posisiBaru);
+            k.setNama(namaBaru);
             karyawanRepository.save(k);
-            return "Posisi karyawan berhasil diupdate menjadi " + posisiBaru;
+            return "Posisi karyawan berhasil diupdate menjadi " + posisiBaru + " dan nama menjadi " + namaBaru;
         }
         return "Karyawan tidak ditemukan!";
     }

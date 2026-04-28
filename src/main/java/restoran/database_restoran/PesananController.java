@@ -37,6 +37,26 @@ public class PesananController {
         return pesananRepository.findAll();
     }
 
+    @GetMapping(path="/update")
+    public @ResponseBody String updatePesanan (
+            @RequestParam Integer id, 
+            @RequestParam String pemesan, 
+            @RequestParam String menu, 
+            @RequestParam Integer jumlah, 
+            @RequestParam Integer total) {
+        
+        Pesanan p = pesananRepository.findById(id).orElse(null);
+        if (p != null) {
+            p.setNamaPemesan(pemesan);
+            p.setMenuPesanan(menu);
+            p.setJumlah(jumlah);
+            p.setTotalHarga(total);
+            pesananRepository.save(p);
+            return "Data pesanan dengan ID " + id + " berhasil diupdate.";
+        }
+        return "Pesanan dengan ID " + id + " tidak ditemukan.";
+    }
+
     @GetMapping(path="/delete")
     public @ResponseBody String deletePesanan (@RequestParam Integer id) {
         pesananRepository.deleteById(id);

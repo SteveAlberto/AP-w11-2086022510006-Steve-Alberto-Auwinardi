@@ -34,6 +34,24 @@ public class PelangganController {
         return pelangganRepository.findAll();
     }
 
+    @GetMapping(path="/update")
+    public @ResponseBody String updatePelanggan (
+            @RequestParam Integer id, 
+            @RequestParam String nama, 
+            @RequestParam String noHp, 
+            @RequestParam Integer poin) {
+        
+        Pelanggan p = pelangganRepository.findById(id).orElse(null);
+        if (p != null) {
+            p.setNama(nama);
+            p.setNoHp(noHp);
+            p.setMemberPoint(poin);
+            pelangganRepository.save(p);
+            return "Data pelanggan dengan ID " + id + " berhasil diupdate.";
+        }
+        return "Pelanggan dengan ID " + id + " tidak ditemukan.";
+    }
+
     @GetMapping(path="/delete")
     public @ResponseBody String deletePelanggan (@RequestParam Integer id) {
         pelangganRepository.deleteById(id);
