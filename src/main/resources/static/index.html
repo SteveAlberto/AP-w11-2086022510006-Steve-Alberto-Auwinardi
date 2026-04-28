@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Pelanggan</title>
+</head>
+<body>
+
+    <h2>Tambah Pelanggan</h2>
+    <form action="/pelanggan/add" method="GET">
+        Nama: <input type="text" name="nama" required><br><br>
+        No HP: <input type="text" name="noHp" required><br><br>
+        Poin: <input type="number" name="poin" required><br><br>
+        <button type="submit">Tambah Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Hapus Pelanggan</h2>
+    <form action="/pelanggan/delete" method="GET">
+        Masukkan ID: <input type="number" name="id" required><br><br>
+        <button type="submit">Hapus Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Lihat Semua Data</h2>
+    <a href="/pelanggan/all">Klik di sini untuk melihat /pelanggan/all</a>
+
+</body>
+</html>
